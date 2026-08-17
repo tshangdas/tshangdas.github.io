@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find two well-fitting synthetic controls that tell opposite stories about the same event.">
+  <title>The Grierian Proof Machine</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="events.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top">
+      <span class="wordmark-mark" aria-hidden="true">G!</span>
+      <span>Grierian<br>Proof Machine</span>
+    </a>
+    <div class="masthead-actions">
+      <p class="masthead-note">One economy. Two excellent stories.</p>
+      <a class="paper-link" href="https://tshangdas.github.io/paper.pdf">Paper <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">The causal certainty generator</p>
+        <h1 id="hero-title">Prove almost<br><em>anything.</em></h1>
+        <p class="hero-deck">Name a country, a year, and an event. We’ll search the same public data for two tidy counterfactuals—and two completely incompatible conclusions, all in line with Grier and Grier's completely legitimate economic work.</p>
+      </div>
+
+      <form class="proof-form" id="proof-form">
+        <div class="field field-country">
+          <label for="country">Country</label>
+          <select id="country" name="country" required disabled>
+            <option>Loading countries…</option>
+          </select>
+        </div>
+        <div class="field field-year">
+          <label for="year">Event year</label>
+          <input id="year" name="year" type="number" inputmode="numeric" min="1998" max="2024" value="2014" required>
+        </div>
+        <div class="field field-event">
+          <label for="event">What happened?</label>
+          <input id="event" name="event" type="text" value="Modi's election" maxlength="90" autocomplete="off" list="event-suggestions" required>
+          <datalist id="event-suggestions"></datalist>
+        </div>
+
+        <details class="advanced-settings" id="advanced-settings">
+          <summary>Advanced manufacture settings</summary>
+          <div class="preset-row" aria-label="Search presets">
+            <button class="preset-button is-active" type="button" data-preset="headline">Headline search</button>
+            <button class="preset-button" type="button" data-preset="landscape">Grierian landscape</button>
+          </div>
+          <div class="advanced-grid">
+            <fieldset class="dataset-field">
+              <legend>Datasets</legend>
+              <div class="dataset-options">
+                <label><input type="checkbox" name="dataset" value="PWT" checked> Penn World Table 11.0</label>
+                <label><input type="checkbox" name="dataset" value="WB" checked> World Bank WDI</label>
+                <label><input type="checkbox" name="dataset" value="IMF" checked> IMF WEO (April 2026)</label>
+                <label><input type="checkbox" name="dataset" value="MPD" checked> Maddison Project 2023</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="donor-count">Maximum donors per control</label>
+              <input id="donor-count" name="donor-count" type="number" inputmode="numeric" min="1" max="5" value="5" required>
+            </div>
+            <div class="field">
+              <label for="screened-count">Screened countries</label>
+              <input id="screened-count" name="screened-count" type="number" inputmode="numeric" min="5" max="30" value="30" required>
+            </div>
+            <div class="field">
+              <label for="pre-years">Pre-event years</label>
+              <input id="pre-years" name="pre-years" type="number" inputmode="numeric" min="8" max="30" value="30" required>
+            </div>
+            <div class="field">
+              <label for="post-years">Post-event years</label>
+              <input id="post-years" name="post-years" type="number" inputmode="numeric" min="2" max="10" value="10" required>
+            </div>
+            <div class="field field-picking">
+              <label for="picking-rule">Which fits may tell the story?</label>
+              <select id="picking-rule" name="picking-rule">
+                <option value="range" selected>All within the error range</option>
+                <option value="top90">The 90 lowest-error fits</option>
+              </select>
+            </div>
+          </div>
+          <p class="search-budget" id="search-budget"></p>
+          <p class="advanced-note">Controls enumerate every support from one donor through the selected maximum. Limits keep each dataset below 175,000 candidate supports and the combined search below 700,000.</p>
+        </details>
+        <button class="prove-button" id="prove-button" type="submit" disabled>
+          <span>Manufacture proof</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="form-status" id="form-status" role="status">Loading the economic record…</p>
+      </form>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">Exhibit A / Exhibit B</p>
+          <h2 id="results-title">The multiverse delivers</h2>
+        </div>
+        <button class="reroll-button" id="reroll-button" type="button">Reroll headlines ↻</button>
+      </div>
+
+      <div class="plot-grid" id="plot-grid">
+        <article class="plot-card plot-card-damage" data-direction="damage">
+          <div class="verdict-tag">Pessimistic universe</div>
+          <h3 class="plot-title" id="damage-title"></h3>
+          <p class="plot-subtitle" id="damage-subtitle"></p>
+          <div class="chart-wrap" id="damage-chart"></div>
+          <div class="metric-row" id="damage-metrics"></div>
+        </article>
+
+        <article class="plot-card plot-card-benefit" data-direction="benefit">
+          <div class="verdict-tag">Optimistic universe</div>
+          <h3 class="plot-title" id="benefit-title"></h3>
+          <p class="plot-subtitle" id="benefit-subtitle"></p>
+          <div class="chart-wrap" id="benefit-chart"></div>
+          <div class="metric-row" id="benefit-metrics"></div>
+        </article>
+      </div>
+
+      <div class="diagnostic-grid" id="diagnostic-grid">
+        <article class="diagnostic-card">
+          <div class="verdict-tag">The available stories</div>
+          <h3>Conclusions for purchase</h3>
+          <p class="plot-subtitle" id="histogram-subtitle"></p>
+          <div class="chart-wrap" id="histogram-chart"></div>
+        </article>
+        <article class="diagnostic-card">
+          <div class="verdict-tag">Fit versus conclusion</div>
+          <h3>Mean gap versus fit error</h3>
+          <p class="plot-subtitle" id="correlation-subtitle"></p>
+          <div class="chart-wrap" id="correlation-chart"></div>
+        </article>
+      </div>
+
+      <article class="drilldown-card" id="drilldown-card" hidden>
+        <div class="verdict-tag" id="drilldown-tag">Purchased conclusion</div>
+        <h3 id="drilldown-title">Selected synthetic control</h3>
+        <p class="plot-subtitle" id="drilldown-subtitle"></p>
+        <div class="chart-wrap" id="drilldown-chart"></div>
+        <div class="metric-row" id="drilldown-metrics"></div>
+      </article>
+    </section>
+
+    <section class="testimonials" aria-labelledby="testimonials-title">
+      <div class="testimonials-head">
+        <div>
+          <p class="eyebrow">Testimonial evidence</p>
+          <h2 id="testimonials-title">The experts have spoken.</h2>
+        </div>
+        <p class="testimonial-caption"><em>Testimonials on Grier's work.</em> All these academics and experts of pristine repute cannot be wrong. We must accept it: the Modiverse is real, Pewdipie’s “Bitch Lasagna” (2018) boosted the Indian economy, and “International Gorillay (1990)” boosted Pakistan’s economy at the expense of Britain. The alternative would be to believe that every one of these celebrated experts is an innumerate impostor who has never understood how anything works. <br><br>(Grier’s work has also been reposted by: Tyler Cowen, Hussein Kanji, Farah Pandith, Sandhya Ramesh, Seema Chisti.)</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <blockquote>
+          <p>“I’ve lost track of the number of people who have sent me this elegant paper [Grier] comparing Modi’s record as PM with India’s trajectory before he took office. Short version: It hasn’t quite worked out as advertised.”</p>
+          <cite>— <a href="https://x.com/dhume/status/2088462146204061915">Sadanand Dhume ↗</a></cite>
+        </blockquote>
+        <blockquote>
+          <p>“The economic consequences of Mr. Modi. By most measures, India has grown rapidly under Modi. But less so than its peers and past trajectory would have predicted, per @rgrier88 &amp; @ez_angus”</p>
+          <cite>— <a href="https://x.com/JustinSandefur/status/2088355161643049248">Justin Sandefur ↗</a></cite>
+        </blockquote>
+        <blockquote>
+          <p>“What a paper! Comparing India’s trajectory with and without Modi.”</p>
+          <cite>— <a href="https://x.com/saurabhchandra/status/2088179170174271712?s=20">Saurabh Chandra ↗</a></cite>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="data-credit">Data panel loading…</span>
+  </footer>
+
+  <template id="metric-template">
+    <div class="metric"><span class="metric-label"></span><strong class="metric-value"></strong></div>
+  </template>
+</body>
+</html>
